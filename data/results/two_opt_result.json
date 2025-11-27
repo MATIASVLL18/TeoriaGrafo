@@ -1,0 +1,168 @@
+{
+  "algoritmo": "2-opt (Mejora)",
+  "ruta": [
+    1,
+    2,
+    3,
+    8,
+    7,
+    6,
+    5,
+    9,
+    4,
+    10,
+    1
+  ],
+  "distancia": 31.164800000000003,
+  "tiempo_ejecucion": 0.002201557159423828,
+  "ciudades_nombres": [
+    {
+      "id": 1,
+      "nombre": "Buenos Aires",
+      "lat": -34.6037,
+      "lon": -58.3816
+    },
+    {
+      "id": 2,
+      "nombre": "La Plata",
+      "lat": -34.9214,
+      "lon": -57.9544
+    },
+    {
+      "id": 3,
+      "nombre": "Mar del Plata",
+      "lat": -38.0055,
+      "lon": -57.5426
+    },
+    {
+      "id": 8,
+      "nombre": "Bahía Blanca",
+      "lat": -38.7196,
+      "lon": -62.2724
+    },
+    {
+      "id": 7,
+      "nombre": "Mendoza",
+      "lat": -32.8908,
+      "lon": -68.8272
+    },
+    {
+      "id": 6,
+      "nombre": "Córdoba",
+      "lat": -31.4201,
+      "lon": -64.1888
+    },
+    {
+      "id": 5,
+      "nombre": "Santa Fe",
+      "lat": -31.6333,
+      "lon": -60.7
+    },
+    {
+      "id": 9,
+      "nombre": "San Nicolás de los Arroyos",
+      "lat": -33.3347,
+      "lon": -60.2188
+    },
+    {
+      "id": 4,
+      "nombre": "Rosario",
+      "lat": -32.9442,
+      "lon": -60.6505
+    },
+    {
+      "id": 10,
+      "nombre": "Pergamino",
+      "lat": -33.8903,
+      "lon": -60.5736
+    },
+    {
+      "id": 1,
+      "nombre": "Buenos Aires",
+      "lat": -34.6037,
+      "lon": -58.3816
+    }
+  ],
+  "historial": [
+    {
+      "ruta_actual": [
+        1,
+        2,
+        9,
+        4,
+        10,
+        5,
+        6,
+        7,
+        8,
+        3,
+        1
+      ],
+      "distancia_actual": 32.5092,
+      "iteracion": 0,
+      "descripcion": "Ruta inicial antes de 2-opt"
+    },
+    {
+      "ruta_actual": [
+        1,
+        2,
+        10,
+        4,
+        9,
+        5,
+        6,
+        7,
+        8,
+        3,
+        1
+      ],
+      "distancia_actual": 32.0666,
+      "iteracion": 1,
+      "mejora_i": 2,
+      "mejora_j": 4,
+      "reduccion": 0.44259999999999877,
+      "descripcion": "Iteración 1: Intercambio aristas (2,4) - Reducción: 0.4426"
+    },
+    {
+      "ruta_actual": [
+        1,
+        2,
+        3,
+        8,
+        7,
+        6,
+        5,
+        9,
+        4,
+        10,
+        1
+      ],
+      "distancia_actual": 31.164800000000003,
+      "iteracion": 2,
+      "mejora_i": 2,
+      "mejora_j": 9,
+      "reduccion": 0.9017999999999979,
+      "descripcion": "Iteración 2: Intercambio aristas (2,9) - Reducción: 0.9018"
+    },
+    {
+      "ruta_actual": [
+        1,
+        2,
+        3,
+        8,
+        7,
+        6,
+        5,
+        9,
+        4,
+        10,
+        1
+      ],
+      "distancia_actual": 31.164800000000003,
+      "iteracion": 3,
+      "descripcion": "Ruta final después de 2-opt",
+      "final": true
+    }
+  ],
+  "distancia_inicial_nn": 32.5092
+}

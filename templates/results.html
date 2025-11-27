@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparación de Resultados - TSP Argentina</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+    {% include 'components/header.html' %}
+
+    <div class="container mt-4">
+        <!-- Funcionalidad Interactiva -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card border-warning shadow">
+                    <div class="card-header bg-warning text-dark">
+                        <h5><i class="fas fa-magic me-2"></i>¿Quieres probar con diferentes ciudades?</h5>
+                    </div>
+                    <div class="card-body py-3">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <p class="mb-0">Usa nuestra nueva <strong>selección interactiva</strong> para elegir entre 2 y 10 ciudades. El sistema seleccionará automáticamente el mejor algoritmo.</p>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <a href="/seleccion_interactiva" class="btn btn-warning">
+                                    <i class="fas fa-play me-1"></i>Probar Interactivo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4><i class="fas fa-chart-bar me-2"></i>Comparación de Algoritmos TSP - 10 Ciudades</h4>
+            </div>
+            <div class="card-body">
+                {% if resultados %}
+                    <!-- Gráfico de Comparación -->
+                    <div class="text-center mb-4">
+                        <img id="comparacionChart" src="" alt="Gráfico de Comparación" 
+                             class="img-fluid shadow rounded" style="max-height: 500px;">
+                        <div class="mt-2">
+                            <button class="btn btn-sm btn-outline-primary" onclick="generarComparacion()">
+                                <i class="fas fa-sync-alt me-1"></i>Generar Gráfico Comparativo
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tabla de Resultados -->
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Algoritmo</th>
+                                    <th>Distancia</th>
+                                    <th>Tiempo</th>
+                                    <th>Gap vs Óptimo</th>
+                                    <th>Speedup</th>
+                                    <th>Ruta</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for algo, resultado in resultados.items() %}
+                                <tr>
+                                    <td>
+                                        <strong>
+                                            {% if algo == 'exhaustivo' %}
+                                                <i class="fas fa-search text-primary me-1"></i>
+                                            {% elif algo == 'vecino_cercano' %}
+                                                <i class="fas fa-walking text-warning me-1"></i>
+                                            {% elif algo == 'two_opt' %}
+                                                <i class="fas fa-sync-alt text-success me-1"></i>
+                                            {% endif %}
+                                            {{ resultado.algoritmo }}
+                                        </strong>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-secondary fs-6">
+                                            {{ "%.4f"|format(resultado.distancia) }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-info text-dark">
+                                            {{ "%.3f"|format(resultado.tiempo_ejecucion) }}s
+                                        </span>
+                                    </td>
+                                    <td>
+                                        {% if algo == 'exhaustivo' %}
+                                            <span class="badge bg-primary">0%</span>
+                                        {% elif resultado.gap is defined and resultado.gap is not none %}
+                                            <span class="badge {% if resultado.gap < 5 %}bg-success{% elif resultado.gap < 10 %}bg-warning{% else %}bg-danger{% endif %}">
+                                                {{ "%.2f"|format(resultado.gap) }}%
+                                            </span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">N/A</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if algo != 'exhaustivo' and 'exhaustivo' in resultados %}
+                                            {% set speedup = resultados.exhaustivo.tiempo_ejecucion / resultado.tiempo_ejecucion %}
+                                            <span class="badge bg-success">
+                                                {{ "%.0f"|format(speedup) }}x
+                                            </span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">-</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <small>
+                                            {% for ciudad in resultado.ciudades_nombres %}
+                                                {{ ciudad.id }}{% if not loop.last %} → {% endif %}
+                                            {% endfor %}
+                                        </small>
+                                    </td>
+                                    <td>
+                                        <a href="/visualizar/{{ algo }}" class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-eye me-1"></i>Ver
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Análisis Comparativo -->
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header bg-warning text-dark">
+                                    <h6><i class="fas fa-lightbulb me-2"></i>Conclusiones</h6>
+                                </div>
+                                <div class="card-body">
+                                    {% if 'exhaustivo' in resultados and 'vecino_cercano' in resultados %}
+                                        {% set gap_nn = resultados.vecino_cercano.get('gap', 0) %}
+                                        <p>
+                                            El algoritmo <strong>Vecino Más Cercano</strong> obtuvo un gap de 
+                                            <strong>{{ "%.2f"|format(gap_nn) }}%</strong> respecto al óptimo, 
+                                            siendo <strong>{{ "%.0f"|format(resultados.exhaustivo.tiempo_ejecucion / resultados.vecino_cercano.tiempo_ejecucion) }}x más rápido</strong>.
+                                        </p>
+                                        {% if 'two_opt' in resultados %}
+                                            {% set gap_2opt = resultados.two_opt.get('gap', 0) %}
+                                            <p>
+                                                El algoritmo <strong>2-opt</strong> logró 
+                                                {% if gap_2opt == 0 %}
+                                                    <strong>igualar la solución óptima</strong>
+                                                {% else %}
+                                                    un gap de <strong>{{ "%.2f"|format(gap_2opt) }}%</strong>
+                                                {% endif %}
+                                                con un tiempo de ejecución moderado.
+                                            </p>
+                                        {% endif %}
+                                    {% else %}
+                                        <p class="text-muted">
+                                            <i class="fas fa-info-circle me-2"></i>
+                                            Ejecuta el algoritmo de <strong>Búsqueda Exhaustiva</strong> para ver comparaciones de optimalidad.
+                                        </p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header bg-success text-white">
+                                    <h6><i class="fas fa-rocket me-2"></i>Recomendaciones por Cantidad de Ciudades</h6>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="list-unstyled">
+                                        <li><i class="fas fa-search text-primary me-2"></i><strong>2-6 ciudades:</strong> Búsqueda Exhaustiva (óptimo)</li>
+                                        <li><i class="fas fa-bolt text-warning me-2"></i><strong>7-8 ciudades:</strong> Vecino + 2-opt (balanceado)</li>
+                                        <li><i class="fas fa-rocket text-success me-2"></i><strong>9+ ciudades:</strong> Vecino Más Cercano (velocidad)</li>
+                                        <li class="mt-2">
+                                            <small class="text-muted">
+                                                <i class="fas fa-magic me-1"></i>
+                                                <strong>Prueba:</strong> Usa la selección interactiva para experimentar
+                                            </small>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-chart-bar fa-4x text-muted mb-3"></i>
+                        <h5 class="text-muted">No hay resultados para comparar</h5>
+                        <p class="text-muted">Ejecuta algunos algoritmos primero para ver las comparaciones.</p>
+                        <div class="mt-3">
+                            <a href="/" class="btn btn-primary">
+                                <i class="fas fa-arrow-left me-2"></i>Volver al Inicio
+                            </a>
+                            <a href="/seleccion_interactiva" class="btn btn-warning ms-2">
+                                <i class="fas fa-magic me-2"></i>Probar Selección Interactiva
+                            </a>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function generarComparacion() {
+            fetch('/generar_comparacion')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const img = document.getElementById('comparacionChart');
+                        img.src = data.file + '?t=' + new Date().getTime();
+                    } else {
+                        alert('Error generando comparación: ' + data.error);
+                    }
+                })
+                .catch(error => {
+                    alert('Error de conexión: ' + error);
+                });
+        }
+
+        // Generar gráfico al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            generarComparacion();
+        });
+    </script>
+</body>
+</html>

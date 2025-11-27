@@ -1,0 +1,726 @@
+{
+  "algoritmo": "Vecino Más Cercano",
+  "ruta": [
+    1,
+    2,
+    9,
+    4,
+    10,
+    5,
+    6,
+    7,
+    8,
+    3,
+    1
+  ],
+  "distancia": 32.5092,
+  "tiempo_ejecucion": 0.0020377635955810547,
+  "ciudades_nombres": [
+    {
+      "id": 1,
+      "nombre": "Buenos Aires",
+      "lat": -34.6037,
+      "lon": -58.3816
+    },
+    {
+      "id": 2,
+      "nombre": "La Plata",
+      "lat": -34.9214,
+      "lon": -57.9544
+    },
+    {
+      "id": 9,
+      "nombre": "San Nicolás de los Arroyos",
+      "lat": -33.3347,
+      "lon": -60.2188
+    },
+    {
+      "id": 4,
+      "nombre": "Rosario",
+      "lat": -32.9442,
+      "lon": -60.6505
+    },
+    {
+      "id": 10,
+      "nombre": "Pergamino",
+      "lat": -33.8903,
+      "lon": -60.5736
+    },
+    {
+      "id": 5,
+      "nombre": "Santa Fe",
+      "lat": -31.6333,
+      "lon": -60.7
+    },
+    {
+      "id": 6,
+      "nombre": "Córdoba",
+      "lat": -31.4201,
+      "lon": -64.1888
+    },
+    {
+      "id": 7,
+      "nombre": "Mendoza",
+      "lat": -32.8908,
+      "lon": -68.8272
+    },
+    {
+      "id": 8,
+      "nombre": "Bahía Blanca",
+      "lat": -38.7196,
+      "lon": -62.2724
+    },
+    {
+      "id": 3,
+      "nombre": "Mar del Plata",
+      "lat": -38.0055,
+      "lon": -57.5426
+    },
+    {
+      "id": 1,
+      "nombre": "Buenos Aires",
+      "lat": -34.6037,
+      "lon": -58.3816
+    }
+  ],
+  "historial": [
+    {
+      "ruta_actual": [
+        1
+      ],
+      "ciudad_actual": 1,
+      "visitadas": [
+        1
+      ],
+      "distancia_actual": 0.0,
+      "paso": 0,
+      "descripcion": "🏁 INICIO: Comenzando en ciudad 1",
+      "explicacion_detallada": "📍 El algoritmo comienza desde la ciudad seleccionada como punto de partida. Esta será nuestra base para construir la ruta completa."
+    },
+    {
+      "ruta_actual": [
+        1,
+        2
+      ],
+      "ciudad_actual": 2,
+      "ciudad_anterior": 1,
+      "visitadas": [
+        1,
+        2
+      ],
+      "distancia_actual": 0.5324,
+      "candidatos": [
+        {
+          "ciudad": 2,
+          "distancia": 0.5324,
+          "distancia_km": 59.096399999999996
+        },
+        {
+          "ciudad": 3,
+          "distancia": 3.5037,
+          "distancia_km": 388.91069999999996
+        },
+        {
+          "ciudad": 4,
+          "distancia": 2.811,
+          "distancia_km": 312.021
+        },
+        {
+          "ciudad": 5,
+          "distancia": 3.7681,
+          "distancia_km": 418.2591
+        },
+        {
+          "ciudad": 6,
+          "distancia": 6.6226,
+          "distancia_km": 735.1086
+        },
+        {
+          "ciudad": 7,
+          "distancia": 10.5851,
+          "distancia_km": 1174.9461000000001
+        },
+        {
+          "ciudad": 8,
+          "distancia": 5.6638,
+          "distancia_km": 628.6818000000001
+        },
+        {
+          "ciudad": 9,
+          "distancia": 2.2329,
+          "distancia_km": 247.8519
+        },
+        {
+          "ciudad": 10,
+          "distancia": 2.3052,
+          "distancia_km": 255.87720000000002
+        }
+      ],
+      "seleccionado": 2,
+      "distancia_seleccionada": 0.5324,
+      "paso": 1,
+      "descripcion": "📍 PASO 1: De 1 a 2 (distancia: 0.5324)",
+      "explicacion_detallada": "🔍 Desde la ciudad 1, se evaluaron 9 ciudades posibles:\n\n  #1 • Ciudad 2: 0.5324 (59.1 km) - ✅ **SELECCIONADA**\n  #2 • Ciudad 9: 2.2329 (247.9 km) - ❌ No seleccionada\n  #3 • Ciudad 10: 2.3052 (255.9 km) - ❌ No seleccionada\n  #4 • Ciudad 4: 2.8110 (312.0 km) - ❌ No seleccionada\n  #5 • Ciudad 3: 3.5037 (388.9 km) - ❌ No seleccionada\n  #6 • Ciudad 5: 3.7681 (418.3 km) - ❌ No seleccionada\n  #7 • Ciudad 8: 5.6638 (628.7 km) - ❌ No seleccionada\n  #8 • Ciudad 6: 6.6226 (735.1 km) - ❌ No seleccionada\n  #9 • Ciudad 7: 10.5851 (1174.9 km) - ❌ No seleccionada\n\n📌 **DECISIÓN TOMADA:** Se eligió la ciudad 2 porque es la más cercana (0.5324 unidades, aproximadamente 59.1 km) - 🚗 **Viaje medio** (50-200 km)\n⏱️ Tiempo estimado en auto: 44 minutos"
+    },
+    {
+      "ruta_actual": [
+        1,
+        2,
+        9
+      ],
+      "ciudad_actual": 9,
+      "ciudad_anterior": 2,
+      "visitadas": [
+        1,
+        2,
+        9
+      ],
+      "distancia_actual": 3.2974,
+      "candidatos": [
+        {
+          "ciudad": 3,
+          "distancia": 3.1115,
+          "distancia_km": 345.37649999999996
+        },
+        {
+          "ciudad": 4,
+          "distancia": 3.3434,
+          "distancia_km": 371.1174
+        },
+        {
+          "ciudad": 5,
+          "distancia": 4.2837,
+          "distancia_km": 475.49069999999995
+        },
+        {
+          "ciudad": 6,
+          "distancia": 7.1503,
+          "distancia_km": 793.6832999999999
+        },
+        {
+          "ciudad": 7,
+          "distancia": 11.0608,
+          "distancia_km": 1227.7488
+        },
+        {
+          "ciudad": 8,
+          "distancia": 5.7508,
+          "distancia_km": 638.3388
+        },
+        {
+          "ciudad": 9,
+          "distancia": 2.765,
+          "distancia_km": 306.915
+        },
+        {
+          "ciudad": 10,
+          "distancia": 2.8148,
+          "distancia_km": 312.4428
+        }
+      ],
+      "seleccionado": 9,
+      "distancia_seleccionada": 2.765,
+      "paso": 2,
+      "descripcion": "📍 PASO 2: De 2 a 9 (distancia: 2.7650)",
+      "explicacion_detallada": "🔍 Desde la ciudad 2, se evaluaron 8 ciudades posibles:\n\n  #1 • Ciudad 9: 2.7650 (306.9 km) - ✅ **SELECCIONADA**\n  #2 • Ciudad 10: 2.8148 (312.4 km) - ❌ No seleccionada\n  #3 • Ciudad 3: 3.1115 (345.4 km) - ❌ No seleccionada\n  #4 • Ciudad 4: 3.3434 (371.1 km) - ❌ No seleccionada\n  #5 • Ciudad 5: 4.2837 (475.5 km) - ❌ No seleccionada\n  #6 • Ciudad 8: 5.7508 (638.3 km) - ❌ No seleccionada\n  #7 • Ciudad 6: 7.1503 (793.7 km) - ❌ No seleccionada\n  #8 • Ciudad 7: 11.0608 (1227.7 km) - ❌ No seleccionada\n\n📌 **DECISIÓN TOMADA:** Se eligió la ciudad 9 porque es la más cercana (2.7650 unidades, aproximadamente 306.9 km) - 🛣️ **Viaje largo** (más de 200 km)\n⏱️ Tiempo estimado en auto: 3.8 horas"
+    },
+    {
+      "ruta_actual": [
+        1,
+        2,
+        9,
+        4
+      ],
+      "ciudad_actual": 4,
+      "ciudad_anterior": 9,
+      "visitadas": [
+        1,
+        2,
+        4,
+        9
+      ],
+      "distancia_actual": 3.8795,
+      "candidatos": [
+        {
+          "ciudad": 3,
+          "distancia": 5.3832,
+          "distancia_km": 597.5352
+        },
+        {
+          "ciudad": 4,
+          "distancia": 0.5821,
+          "distancia_km": 64.61309999999999
+        },
+        {
+          "ciudad": 5,
+          "distancia": 1.7681,
+          "distancia_km": 196.2591
+        },
+        {
+          "ciudad": 6,
+          "distancia": 4.4076,
+          "distancia_km": 489.2436000000001
+        },
+        {
+          "ciudad": 7,
+          "distancia": 8.6198,
+          "distancia_km": 956.7977999999999
+        },
+        {
+          "ciudad": 8,
+          "distancia": 5.7632,
+          "distancia_km": 639.7152
+        },
+        {
+          "ciudad": 10,
+          "distancia": 0.6592,
+          "distancia_km": 73.1712
+        }
+      ],
+      "seleccionado": 4,
+      "distancia_seleccionada": 0.5821,
+      "paso": 3,
+      "descripcion": "📍 PASO 3: De 9 a 4 (distancia: 0.5821)",
+      "explicacion_detallada": "🔍 Desde la ciudad 9, se evaluaron 7 ciudades posibles:\n\n  #1 • Ciudad 4: 0.5821 (64.6 km) - ✅ **SELECCIONADA**\n  #2 • Ciudad 10: 0.6592 (73.2 km) - ❌ No seleccionada\n  #3 • Ciudad 5: 1.7681 (196.3 km) - ❌ No seleccionada\n  #4 • Ciudad 6: 4.4076 (489.2 km) - ❌ No seleccionada\n  #5 • Ciudad 3: 5.3832 (597.5 km) - ❌ No seleccionada\n  #6 • Ciudad 8: 5.7632 (639.7 km) - ❌ No seleccionada\n  #7 • Ciudad 7: 8.6198 (956.8 km) - ❌ No seleccionada\n\n📌 **DECISIÓN TOMADA:** Se eligió la ciudad 4 porque es la más cercana (0.5821 unidades, aproximadamente 64.6 km) - 🚗 **Viaje medio** (50-200 km)\n⏱️ Tiempo estimado en auto: 48 minutos"
+    },
+    {
+      "ruta_actual": [
+        1,
+        2,
+        9,
+        4,
+        10
+      ],
+      "ciudad_actual": 10,
+      "ciudad_anterior": 4,
+      "visitadas": [
+        1,
+        2,
+        4,
+        9,
+        10
+      ],
+      "distancia_actual": 4.8287,
+      "candidatos": [
+        {
+          "ciudad": 3,
+          "distancia": 5.9393,
+          "distancia_km": 659.2623
+        },
+        {
+          "ciudad": 5,
+          "distancia": 1.3118,
+          "distancia_km": 145.6098
+        },
+        {
+          "ciudad": 6,
+          "distancia": 3.8526,
+          "distancia_km": 427.6386
+        },
+        {
+          "ciudad": 7,
+          "distancia": 8.1769,
+          "distancia_km": 907.6359
+        },
+        {
+          "ciudad": 8,
+          "distancia": 5.9988,
+          "distancia_km": 665.8668
+        },
+        {
+          "ciudad": 10,
+          "distancia": 0.9492,
+          "distancia_km": 105.36120000000001
+        }
+      ],
+      "seleccionado": 10,
+      "distancia_seleccionada": 0.9492,
+      "paso": 4,
+      "descripcion": "📍 PASO 4: De 4 a 10 (distancia: 0.9492)",
+      "explicacion_detallada": "🔍 Desde la ciudad 4, se evaluaron 6 ciudades posibles:\n\n  #1 • Ciudad 10: 0.9492 (105.4 km) - ✅ **SELECCIONADA**\n  #2 • Ciudad 5: 1.3118 (145.6 km) - ❌ No seleccionada\n  #3 • Ciudad 6: 3.8526 (427.6 km) - ❌ No seleccionada\n  #4 • Ciudad 3: 5.9393 (659.3 km) - ❌ No seleccionada\n  #5 • Ciudad 8: 5.9988 (665.9 km) - ❌ No seleccionada\n  #6 • Ciudad 7: 8.1769 (907.6 km) - ❌ No seleccionada\n\n📌 **DECISIÓN TOMADA:** Se eligió la ciudad 10 porque es la más cercana (0.9492 unidades, aproximadamente 105.4 km) - 🚗 **Viaje medio** (50-200 km)\n⏱️ Tiempo estimado en auto: 1.3 horas"
+    },
+    {
+      "ruta_actual": [
+        1,
+        2,
+        9,
+        4,
+        10,
+        5
+      ],
+      "ciudad_actual": 5,
+      "ciudad_anterior": 10,
+      "visitadas": [
+        1,
+        2,
+        4,
+        5,
+        9,
+        10
+      ],
+      "distancia_actual": 7.0892,
+      "candidatos": [
+        {
+          "ciudad": 3,
+          "distancia": 5.111,
+          "distancia_km": 567.321
+        },
+        {
+          "ciudad": 5,
+          "distancia": 2.2605,
+          "distancia_km": 250.9155
+        },
+        {
+          "ciudad": 6,
+          "distancia": 4.3785,
+          "distancia_km": 486.01349999999996
+        },
+        {
+          "ciudad": 7,
+          "distancia": 8.3139,
+          "distancia_km": 922.8429
+        },
+        {
+          "ciudad": 8,
+          "distancia": 5.1194,
+          "distancia_km": 568.2533999999999
+        }
+      ],
+      "seleccionado": 5,
+      "distancia_seleccionada": 2.2605,
+      "paso": 5,
+      "descripcion": "📍 PASO 5: De 10 a 5 (distancia: 2.2605)",
+      "explicacion_detallada": "🔍 Desde la ciudad 10, se evaluaron 5 ciudades posibles:\n\n  #1 • Ciudad 5: 2.2605 (250.9 km) - ✅ **SELECCIONADA**\n  #2 • Ciudad 6: 4.3785 (486.0 km) - ❌ No seleccionada\n  #3 • Ciudad 3: 5.1110 (567.3 km) - ❌ No seleccionada\n  #4 • Ciudad 8: 5.1194 (568.3 km) - ❌ No seleccionada\n  #5 • Ciudad 7: 8.3139 (922.8 km) - ❌ No seleccionada\n\n📌 **DECISIÓN TOMADA:** Se eligió la ciudad 5 porque es la más cercana (2.2605 unidades, aproximadamente 250.9 km) - 🛣️ **Viaje largo** (más de 200 km)\n⏱️ Tiempo estimado en auto: 3.1 horas"
+    },
+    {
+      "ruta_actual": [
+        1,
+        2,
+        9,
+        4,
+        10,
+        5,
+        6
+      ],
+      "ciudad_actual": 6,
+      "ciudad_anterior": 5,
+      "visitadas": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        9,
+        10
+      ],
+      "distancia_actual": 10.5845,
+      "candidatos": [
+        {
+          "ciudad": 3,
+          "distancia": 7.1115,
+          "distancia_km": 789.3765000000001
+        },
+        {
+          "ciudad": 6,
+          "distancia": 3.4953,
+          "distancia_km": 387.9783
+        },
+        {
+          "ciudad": 7,
+          "distancia": 8.2239,
+          "distancia_km": 912.8529000000001
+        },
+        {
+          "ciudad": 8,
+          "distancia": 7.2587,
+          "distancia_km": 805.7157
+        }
+      ],
+      "seleccionado": 6,
+      "distancia_seleccionada": 3.4953,
+      "paso": 6,
+      "descripcion": "📍 PASO 6: De 5 a 6 (distancia: 3.4953)",
+      "explicacion_detallada": "🔍 Desde la ciudad 5, se evaluaron 4 ciudades posibles:\n\n  #1 • Ciudad 6: 3.4953 (388.0 km) - ✅ **SELECCIONADA**\n  #2 • Ciudad 3: 7.1115 (789.4 km) - ❌ No seleccionada\n  #3 • Ciudad 8: 7.2587 (805.7 km) - ❌ No seleccionada\n  #4 • Ciudad 7: 8.2239 (912.9 km) - ❌ No seleccionada\n\n📌 **DECISIÓN TOMADA:** Se eligió la ciudad 6 porque es la más cercana (3.4953 unidades, aproximadamente 388.0 km) - 🛣️ **Viaje largo** (más de 200 km)\n⏱️ Tiempo estimado en auto: 4.8 horas"
+    },
+    {
+      "ruta_actual": [
+        1,
+        2,
+        9,
+        4,
+        10,
+        5,
+        6,
+        7
+      ],
+      "ciudad_actual": 7,
+      "ciudad_anterior": 6,
+      "visitadas": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "distancia_actual": 15.4505,
+      "candidatos": [
+        {
+          "ciudad": 3,
+          "distancia": 9.3563,
+          "distancia_km": 1038.5493
+        },
+        {
+          "ciudad": 7,
+          "distancia": 4.866,
+          "distancia_km": 540.126
+        },
+        {
+          "ciudad": 8,
+          "distancia": 7.5469,
+          "distancia_km": 837.7059
+        }
+      ],
+      "seleccionado": 7,
+      "distancia_seleccionada": 4.866,
+      "paso": 7,
+      "descripcion": "📍 PASO 7: De 6 a 7 (distancia: 4.8660)",
+      "explicacion_detallada": "🔍 Desde la ciudad 6, se evaluaron 3 ciudades posibles:\n\n  #1 • Ciudad 7: 4.8660 (540.1 km) - ✅ **SELECCIONADA**\n  #2 • Ciudad 8: 7.5469 (837.7 km) - ❌ No seleccionada\n  #3 • Ciudad 3: 9.3563 (1038.5 km) - ❌ No seleccionada\n\n📌 **DECISIÓN TOMADA:** Se eligió la ciudad 7 porque es la más cercana (4.8660 unidades, aproximadamente 540.1 km) - 🛣️ **Viaje largo** (más de 200 km)\n⏱️ Tiempo estimado en auto: 6.8 horas"
+    },
+    {
+      "ruta_actual": [
+        1,
+        2,
+        9,
+        4,
+        10,
+        5,
+        6,
+        7,
+        8
+      ],
+      "ciudad_actual": 8,
+      "ciudad_anterior": 7,
+      "visitadas": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "distancia_actual": 24.222099999999998,
+      "candidatos": [
+        {
+          "ciudad": 3,
+          "distancia": 12.3896,
+          "distancia_km": 1375.2456
+        },
+        {
+          "ciudad": 8,
+          "distancia": 8.7716,
+          "distancia_km": 973.6475999999999
+        }
+      ],
+      "seleccionado": 8,
+      "distancia_seleccionada": 8.7716,
+      "paso": 8,
+      "descripcion": "📍 PASO 8: De 7 a 8 (distancia: 8.7716)",
+      "explicacion_detallada": "🔍 Desde la ciudad 7, se evaluaron 2 ciudades posibles:\n\n  #1 • Ciudad 8: 8.7716 (973.6 km) - ✅ **SELECCIONADA**\n  #2 • Ciudad 3: 12.3896 (1375.2 km) - ❌ No seleccionada\n\n📌 **DECISIÓN TOMADA:** Se eligió la ciudad 8 porque es la más cercana (8.7716 unidades, aproximadamente 973.6 km) - 🛣️ **Viaje largo** (más de 200 km)\n⏱️ Tiempo estimado en auto: 12.2 horas"
+    },
+    {
+      "ruta_actual": [
+        1,
+        2,
+        9,
+        4,
+        10,
+        5,
+        6,
+        7,
+        8,
+        3
+      ],
+      "ciudad_actual": 3,
+      "ciudad_anterior": 8,
+      "visitadas": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "distancia_actual": 29.005499999999998,
+      "candidatos": [
+        {
+          "ciudad": 3,
+          "distancia": 4.7834,
+          "distancia_km": 530.9574
+        }
+      ],
+      "seleccionado": 3,
+      "distancia_seleccionada": 4.7834,
+      "paso": 9,
+      "descripcion": "📍 PASO 9: De 8 a 3 (distancia: 4.7834)",
+      "explicacion_detallada": "🔍 Desde la ciudad 8, se evaluaron 1 ciudades posibles:\n\n  #1 • Ciudad 3: 4.7834 (531.0 km) - ✅ **SELECCIONADA**\n\n📌 **DECISIÓN TOMADA:** Se eligió la ciudad 3 porque es la más cercana (4.7834 unidades, aproximadamente 531.0 km) - 🛣️ **Viaje largo** (más de 200 km)\n⏱️ Tiempo estimado en auto: 6.6 horas"
+    },
+    {
+      "ruta_actual": [
+        1,
+        2,
+        9,
+        4,
+        10,
+        5,
+        6,
+        7,
+        8,
+        3,
+        1
+      ],
+      "ciudad_actual": 1,
+      "visitadas": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "distancia_actual": 32.5092,
+      "paso": 10,
+      "descripcion": "🏁 FINAL: Regreso al inicio 1 (distancia: 3.5037)",
+      "explicacion_detallada": "✅ RECORRIDO COMPLETADO\n• Se visitaron todas las 10 ciudades\n• Distancia total del recorrido: 32.5092 unidades\n• Regreso al punto de partida completando el circuito"
+    }
+  ],
+  "distancia_km": 3608.52,
+  "tiempos_viaje": {
+    "caminando": "30d 1h",
+    "bicicleta": "10 días",
+    "auto": "1d 21h",
+    "colectivo": "2d 12h",
+    "avion": "7h 13min"
+  },
+  "explicacion_recorrido": {
+    "segmentos": [
+      {
+        "desde": "Buenos Aires",
+        "hacia": "La Plata",
+        "distancia": 0.5324,
+        "distancia_km": 59.1,
+        "tipo_viaje": "viaje medio",
+        "emoji": "🚗",
+        "tiempo_auto": "44 min",
+        "explicacion": "🚗 De Buenos Aires a La Plata (59.1 km) - viaje medio"
+      },
+      {
+        "desde": "La Plata",
+        "hacia": "San Nicolás de los Arroyos",
+        "distancia": 2.765,
+        "distancia_km": 306.92,
+        "tipo_viaje": "viaje largo",
+        "emoji": "🛣️",
+        "tiempo_auto": "3h 50min",
+        "explicacion": "🛣️ De La Plata a San Nicolás de los Arroyos (306.9 km) - viaje largo"
+      },
+      {
+        "desde": "San Nicolás de los Arroyos",
+        "hacia": "Rosario",
+        "distancia": 0.5821,
+        "distancia_km": 64.61,
+        "tipo_viaje": "viaje medio",
+        "emoji": "🚗",
+        "tiempo_auto": "48 min",
+        "explicacion": "🚗 De San Nicolás de los Arroyos a Rosario (64.6 km) - viaje medio"
+      },
+      {
+        "desde": "Rosario",
+        "hacia": "Pergamino",
+        "distancia": 0.9492,
+        "distancia_km": 105.36,
+        "tipo_viaje": "viaje medio",
+        "emoji": "🚗",
+        "tiempo_auto": "1h 19min",
+        "explicacion": "🚗 De Rosario a Pergamino (105.4 km) - viaje medio"
+      },
+      {
+        "desde": "Pergamino",
+        "hacia": "Santa Fe",
+        "distancia": 2.2605,
+        "distancia_km": 250.92,
+        "tipo_viaje": "viaje largo",
+        "emoji": "🛣️",
+        "tiempo_auto": "3h 8min",
+        "explicacion": "🛣️ De Pergamino a Santa Fe (250.9 km) - viaje largo"
+      },
+      {
+        "desde": "Santa Fe",
+        "hacia": "Córdoba",
+        "distancia": 3.4953,
+        "distancia_km": 387.98,
+        "tipo_viaje": "viaje largo",
+        "emoji": "🛣️",
+        "tiempo_auto": "4h 50min",
+        "explicacion": "🛣️ De Santa Fe a Córdoba (388.0 km) - viaje largo"
+      },
+      {
+        "desde": "Córdoba",
+        "hacia": "Mendoza",
+        "distancia": 4.866,
+        "distancia_km": 540.13,
+        "tipo_viaje": "viaje largo",
+        "emoji": "🛣️",
+        "tiempo_auto": "6h 45min",
+        "explicacion": "🛣️ De Córdoba a Mendoza (540.1 km) - viaje largo"
+      },
+      {
+        "desde": "Mendoza",
+        "hacia": "Bahía Blanca",
+        "distancia": 8.7716,
+        "distancia_km": 973.65,
+        "tipo_viaje": "viaje largo",
+        "emoji": "🛣️",
+        "tiempo_auto": "12h 10min",
+        "explicacion": "🛣️ De Mendoza a Bahía Blanca (973.6 km) - viaje largo"
+      },
+      {
+        "desde": "Bahía Blanca",
+        "hacia": "Mar del Plata",
+        "distancia": 4.7834,
+        "distancia_km": 530.96,
+        "tipo_viaje": "viaje largo",
+        "emoji": "🛣️",
+        "tiempo_auto": "6h 38min",
+        "explicacion": "🛣️ De Bahía Blanca a Mar del Plata (531.0 km) - viaje largo"
+      },
+      {
+        "desde": "Mar del Plata",
+        "hacia": "Buenos Aires",
+        "distancia": 3.5037,
+        "distancia_km": 388.91,
+        "tipo_viaje": "viaje largo",
+        "emoji": "🛣️",
+        "tiempo_auto": "4h 51min",
+        "explicacion": "🛣️ De Mar del Plata a Buenos Aires (388.9 km) - viaje largo"
+      }
+    ],
+    "distancia_total": 32.5092,
+    "distancia_total_km": 3608.5212,
+    "num_segmentos": 10,
+    "promedio_segmento_km": 360.85212
+  }
+}
